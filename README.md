@@ -4,7 +4,7 @@
 
 # OCL — Orbit Core Language
 
-OCL Compiler Prototype 0.16 adds modules and imports with file-specific diagnostics.
+OCL Compiler Prototype 0.17 adds opt-in namespaces, qualified references, and compile-time visibility.
 
 ## Prerequisites
 
@@ -17,11 +17,11 @@ OCL Compiler Prototype 0.16 adds modules and imports with file-specific diagnost
   back to another compiler. Run `python tools/check_clang_version.py` to confirm
   the toolchain oclc will use.
 - A platform linker supported by Clang. The LLVM Windows installer includes
-  `lld-link`, which is sufficient for Prototype 0.16.
+  `lld-link`, which is sufficient for Prototype 0.17.
 
 The prototype is tested in CI on Windows, Linux, and macOS with Python 3.11 and
 3.12. Windows x86-64 is the primary development host. Cross-compilation and
-ARM64 validation are roadmap work, not 0.16 claims.
+ARM64 validation are roadmap work, not 0.17 claims.
 
 ## Use
 
@@ -93,6 +93,11 @@ Split a program across files with `import arithmetic;`, resolving `arithmetic.oc
 beside the entry file. Try `oclc build --release examples/modules/main.ocl`.
 See [modules](docs/MODULES.md) for name resolution, limits and source diagnostics.
 
+For opt-in namespaces, place `module namespaces;` in each participating file,
+export declarations with `pub`, and refer to imports as `module::name`.
+Try `oclc build --release examples/namespaces/main.ocl` and see
+[namespaces and visibility](docs/NAMESPACES.md).
+
 For editor/tooling integration use `oclc check file.ocl --diagnostic-format=json`.
 The option also works with `build` and `emit-ir`; successful output is unchanged.
 See [diagnostic output](docs/DIAGNOSTICS.md) for the schema and coordinate rules.
@@ -104,7 +109,7 @@ for `build`; `check` and `emit-ir` reject it before reading source or creating o
 semantics; optimization levels are provisional toolchain policy. Debug symbols,
 source-level debugging, LTO, and native-CPU tuning are not included.
 
-CI runs all fourteen acceptance programs in both modes, alongside tests for wrapping
+CI runs all sixteen acceptance programs in both modes, alongside tests for wrapping
 arithmetic, deterministic traps, lazy branches, and aggregate/loop behavior.
 
 ```powershell
@@ -124,13 +129,13 @@ minimum.
 
 ## Scope and limitations
 
-Prototype 0.16 adds root-relative imports and cross-file declarations. See [module rules](docs/MODULES.md). See [the language specification](docs/OCL_LANGUAGE_SPEC.md) and [architecture overview](docs/ARCHITECTURE.md).
+Prototype 0.17 adds opt-in namespaces and visibility while preserving legacy imports. See [namespace rules](docs/NAMESPACES.md), [module rules](docs/MODULES.md), [the language specification](docs/OCL_LANGUAGE_SPEC.md), and [architecture overview](docs/ARCHITECTURE.md).
 
 There is intentionally no runtime or aggregate constant, constant function call, enum payload, wildcard or guarded match arm, type inference, uninitialized variable, aggregate parameters or returns, nested aggregates, aggregate copying or equality, slices, methods, rotate operations, stable structure or enum representation, `else if`, `for`, labeled loop control, floating point, global storage, `.oxr`/`.ofx` generation, custom linker, stabilized OCL ABI, ownership model, package manager, or standard library yet. Native builds use the host format until the canonical Orbit executable specification is supplied.
 
 Windows executables are linked without the MSVC C runtime and enter directly at
 `main`, which avoids an unnecessary Visual Studio dependency. This holds for
-0.16's functions, locals, constants, guarded arithmetic and shifts, loop control, bounded local arrays, local structures, and enums, and the
+0.17's functions, locals, constants, guarded arithmetic and shifts, loop control, bounded local arrays, local structures, and enums, and the
 conditions that would invalidate it —
 frames larger than a page, static initializers, any C runtime or system-library
 call, or a need for `argc`/`argv` — are listed in
@@ -138,4 +143,4 @@ call, or a need for `argc`/`argv` — are listed in
 and C ABI linking strategy must be designed before any of those appear.
 The Windows-only linker flags assume Clang's PE/COFF-compatible linker interface;
 they do not select or stabilize a target triple. Clang selects the native host
-target. Windows x86-64 is verified; Windows ARM64 is not yet a 0.16 claim.
+target. Windows x86-64 is verified; Windows ARM64 is not yet a 0.17 claim.
