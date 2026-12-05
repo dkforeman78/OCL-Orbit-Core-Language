@@ -1,5 +1,8 @@
 # OCL 0.17: Claude review coverage follow-up
 
+Historical pre-publication report. The state and fingerprints below describe
+the November 15 review delta, not the current release checkout.
+
 Date: 2026-11-15. Local, uncommitted follow-up only.
 Base/HEAD/main remain `17fec92be48aae5784e4213104823c6418a1a6b7`.
 

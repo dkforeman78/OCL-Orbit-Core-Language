@@ -1,7 +1,7 @@
-# Namespaces and visibility: OCL 0.17 working implementation
+# Namespaces and visibility: OCL 0.17
 
-Status: implemented locally, unreleased; independent review and owner acceptance
-remain pending. This is prototype behavior, not a permanent ABI or language
+Status: approved for the 0.17 release after independent review. This is
+prototype behavior, not a permanent ABI or language
 stability promise. The approved design is [OCL_0.17_DESIGN.md](OCL_0.17_DESIGN.md).
 
 ## Activate in source

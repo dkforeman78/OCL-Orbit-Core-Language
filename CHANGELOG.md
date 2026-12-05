@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0 - 2026-12-05
+
+- Added source-controlled namespace mode with `module namespaces;`, preserving legacy module behavior by default and rejecting mixed-mode import graphs.
+- Added `module::name` references and explicit `pub` exports, with private declarations by default and compile-time visibility enforcement.
+- Added deterministic own-name/direct-import resolution, ambiguous-name diagnostics, and checks preventing public signatures from exposing private types.
+- Added namespace diagnostics E0310-E0318 and a sixteenth acceptance program, exercised in both native build modes.
+- Closed all five independent-review coverage gaps; the namespace mutation checker catches all 18 selected defects. Nested namespaces and re-exports remain deferred.
+
 ## 0.16.0 - 2026-11-11
 
 - Centralized exact resolved-path identity for files and directories; rejected imports escaping into case-distinct sibling directories on Windows, with host-independent and real-filesystem regressions.

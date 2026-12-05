@@ -9,7 +9,7 @@ lowering. Every token location can retain a shared immutable SourceDocument;
 diagnostics use that document instead of the entry source for dependency errors.
 The source-string API remains independent of filesystem lookup.
 
-The unreleased 0.17 path recognizes a contextual `module namespaces;` header
+The 0.17 path recognizes a contextual `module namespaces;` header
 before imports, checks mode consistency on import edges, and preserves module
 ownership in `namespaces.Unit` until semantic binding. The parser does not use
 the flat enum-name set for namespace files: dotted enum references and named
